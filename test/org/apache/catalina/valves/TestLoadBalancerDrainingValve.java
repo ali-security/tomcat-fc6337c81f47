@@ -67,6 +67,11 @@ public class TestLoadBalancerDrainingValve {
                 { "\\/evil.com", "/evil.com" },
                 { "\\\\evil.com", "/evil.com" },
                 { "//\\\\evil.com/path", "/evil.com/path" },
+                // Removing the session ID path parameter must not create
+                // multiple leading slashes
+                { "/;JSESSIONID=x/evil.com", "/evil.com" },
+                { "/;JSESSIONID=x//evil.com/p", "/evil.com/p" },
+                { "//;JSESSIONID=x/evil.com", "/evil.com" },
                 // Only the session ID path parameter should be removed
                 { "/normal/path;JSESSIONID=abc", "/normal/path" },
                 { "/test;JSESSIONID=abc/path", "/test/path" },

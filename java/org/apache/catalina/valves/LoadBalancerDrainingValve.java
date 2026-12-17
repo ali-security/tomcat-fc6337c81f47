@@ -210,11 +210,12 @@ public class LoadBalancerDrainingValve extends ValveBase {
             }
 
             // Re-write the URI if it contains a ;jsessionid parameter
-            String uri = RequestUtil.collapseLeadingSlashes(request.getRequestURI());
+            String uri = request.getRequestURI();
             String sessionURIParamName = SessionConfig.getSessionUriParamName(request.getContext());
             if (uri.contains(";" + sessionURIParamName + "=")) {
                 uri = uri.replaceFirst(";" + sessionURIParamName + "=[^;/]*", "");
             }
+            uri = RequestUtil.collapseLeadingSlashes(uri);
 
             String queryString = request.getQueryString();
 
